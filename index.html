@@ -222,6 +222,9 @@
   .coming { display: inline-block; margin: 0 0 1.2rem; padding: .1rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); letter-spacing: .12em; font-weight: 700; }
   .online__prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin: 2.2rem 0 1.4rem; }
   .tile { padding: 1.9rem 1.4rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper-2); text-align: center; }
+  a.tile, a.coming { text-decoration: none; color: inherit; display: block; transition: transform .2s; }
+  a.coming { display: inline-block; color: var(--paper); }
+  a.tile:hover { transform: translateY(-3px); }
   .tile--hot { background: var(--ember); border-color: var(--ember); }
   .tile h3 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: 26px; }
   .tile .amt { font-family: var(--serif); font-weight: 900; font-size: 46px; line-height: 1.2; color: var(--ember-text); }
@@ -936,14 +939,14 @@
 
   <section class="section online" id="online-course" data-label="線上課程" aria-labelledby="online-title">
     <div class="wrap">
-      <span class="coming fx">即將上線</span>
+      <a class="coming fx" href="https://event.bymyway.com/curated/rpl-class/" target="_blank" rel="noopener">已經上線</a>
       <p class="eyebrow" data-rise>線上教學影片課程</p>
       <h2 id="online-title" class="section-title" data-rise>快拆求生傘繩手環</h2>
-      <p class="body-copy fx">全線上觀看的教學影片，教你編出快拆求生傘繩手環。正式開賣前，先給你看價格方案。</p>
+      <p class="body-copy fx">全線上觀看的教學影片，教你編出快拆求生傘繩手環。課程已經上線，點下方任一方案就能前往購課。</p>
       <div class="online__prices">
-        <div class="tile fx"><h3>單支教學影片</h3><div class="amt">NT$590</div><p>觀看期限 1 年</p></div>
-        <div class="tile tile--hot fx" style="--d:80ms"><h3>3 支組合優惠</h3><div class="amt">NT$1,000</div><p>相當於單支約 NT$333</p></div>
-        <div class="tile fx" style="--d:160ms"><h3>5 支全打包優惠</h3><div class="amt sm">多選打包折扣</div><p>敬請期待</p></div>
+        <a class="tile fx" href="https://event.bymyway.com/curated/rpl-class/" target="_blank" rel="noopener"><h3>單支教學影片</h3><div class="amt">NT$590</div><p>觀看期限 1 年</p></a>
+        <a class="tile tile--hot fx" style="--d:80ms" href="https://event.bymyway.com/curated/rpl-class/" target="_blank" rel="noopener"><h3>3 支組合優惠</h3><div class="amt">NT$1,000</div><p>相當於單支約 NT$333</p></a>
+        <a class="tile fx" style="--d:160ms" href="https://event.bymyway.com/curated/rpl-class/" target="_blank" rel="noopener"><h3>全部打包</h3><div class="amt">NT$1,680</div><p>一次擁有全部課程</p></a>
       </div>
       <div class="online__info">
         <div class="info-card fx">

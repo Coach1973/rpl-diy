@@ -120,6 +120,8 @@
   .stat:last-child { border-right: 0; }
   .stat__num { font-family: var(--serif); font-weight: 900; font-size: clamp(54px, 6.4vw, 92px); line-height: 1; color: var(--ember); height: 1em; display: flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
   .stat__num .pre, .stat__num .suf { font-size: .42em; line-height: 1.5; color: var(--gold); padding: 0 .2em; }
+  .stat__num.stat__num--price { flex-direction: column; height: auto; font-size: clamp(44px, 5vw, 72px); line-height: 1.05; }
+  .stat__num.stat__num--price .pre { font-size: .3em; line-height: 1.2; padding: 0 0 .15em; }
   .stat__label { margin: .9rem 0 0; color: var(--on-dark); }
   .stat-digit { display: inline-block; width: .62em; height: 1em; overflow: hidden; }
   .stat-reel { display: block; transform: translateY(calc(var(--end) * -1em)); }
@@ -148,6 +150,8 @@
   .kind__no { font-family: var(--serif); font-weight: 900; font-size: clamp(84px, 11vw, 150px); line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--ember); margin: 0 0 .4rem; }
   .kind h3 { margin: 0 0 .8rem; font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.3; }
   .kind p { margin: 0; color: var(--muted); }
+  .menu__sub { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.6vw, 34px); margin: 0 0 2rem; color: var(--ink, #222); }
+  .menu__sub--adv { margin-top: 1rem; padding-top: 2.5rem; border-top: 2px solid var(--ember); color: var(--ember); }
   .menu__note { display: grid; gap: .4rem; color: var(--muted); padding-top: 2rem; border-top: 1px solid var(--line); }
 
   /* 作品輪播（左右滑動） */
@@ -311,6 +315,7 @@
     .stat, .stat:nth-child(2) { display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem .4rem; border-right: 0; border-bottom: 1px solid var(--light-line); }
     .stat:last-child { border-bottom: 0; }
     .stat__num { flex: 0 0 auto; min-width: 5.2em; font-size: 56px; }
+    .stat__num.stat__num--price { font-size: 48px; min-width: 3.6em; }
     .stat__label { margin: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -372,8 +377,8 @@
       <div class="stats__grid" id="statsGrid" data-motion="static">
         <div class="stat"><div class="stat__num" data-val="3" data-suf="款"><span>3</span><span class="suf">款</span></div><p class="stat__label">鑰匙圈吊飾，親手完成帶回家</p></div>
         <div class="stat"><div class="stat__num" data-val="550" data-suf="磅"><span>550</span><span class="suf">磅</span></div><p class="stat__label">傘繩承重規格，不是裝飾是裝備</p></div>
-        <div class="stat"><div class="stat__num" data-val="1280" data-pre="NT$"><span class="pre">NT$</span><span>1280</span></div><p class="stat__label">個人標準方案，每人</p></div>
-        <div class="stat"><div class="stat__num" data-val="1000" data-pre="NT$"><span class="pre">NT$</span><span>1000</span></div><p class="stat__label">三人同行，平均每人</p></div>
+        <div class="stat"><div class="stat__num stat__num--price" data-val="1280" data-pre="NT$"><span class="pre">NT$</span><span>1280</span></div><p class="stat__label">個人標準方案，每人</p></div>
+        <div class="stat"><div class="stat__num stat__num--price" data-val="1000" data-pre="NT$"><span class="pre">NT$</span><span>1000</span></div><p class="stat__label">三人同行，平均每人</p></div>
       </div>
     </div>
   </section>
@@ -403,9 +408,39 @@
       <div class="menu__header">
         <p class="eyebrow" data-rise>課程內容</p>
         <h2 id="menu-title" class="section-title"><span data-rise style="--d:80ms">半天（約 3～3.5 小時），</span><span data-rise style="--d:200ms">帶回 3 款鑰匙圈吊飾</span></h2>
-        <p class="body-copy fx">老師全程一步一步帶著你，從計量、燒結、收邊的基礎技術開始，確保每個人都能完成自己的作品。左右滑動、或按兩側箭頭，看看你會帶回什麼。</p>
+        <p class="body-copy fx">老師全程一步一步帶著你，從計量、燒結、收邊的基礎技術開始，確保每個人都能完成自己的作品。</p>
       </div>
 
+      <h3 class="menu__sub fx">當天課堂實際會做、能帶回家的款式</h3>
+      <article class="kind">
+        <div class="car fx" data-car aria-roledescription="輪播" aria-label="木乃伊鑰匙圈照片">
+          <div class="car__track"><figure class="car__slide" style="--c:#555"><img src="images/keys/r1-1.webp?v=20261118b" width="1200" height="800" alt="木乃伊鑰匙圈 全貌" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r1-2.webp?v=20261118b" width="1200" height="800" alt="木乃伊鑰匙圈 頂部細節" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r1-3.webp?v=20261118b" width="1200" height="800" alt="木乃伊鑰匙圈 中段細節" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r1-4.webp?v=20261118b" width="1200" height="800" alt="木乃伊鑰匙圈 底部細節" loading="lazy" decoding="async"></figure></div>
+          <button class="car__btn car__prev" type="button" aria-label="上一張">‹</button>
+          <button class="car__btn car__next" type="button" aria-label="下一張">›</button>
+          <div class="car__count"></div><div class="car__bar"><i></i></div>
+        </div>
+        <div class="kind__copy">
+          <div class="kind__no fx" aria-hidden="true">A</div>
+          <h3 data-rise>木乃伊鑰匙圈</h3>
+          <p class="fx">課堂 3～3.5 小時內親手完成、當場帶回的款式之一。</p>
+        </div>
+      </article>
+
+      <article class="kind">
+        <div class="car fx" data-car aria-roledescription="輪播" aria-label="雙色蛇結鑰匙圈照片">
+          <div class="car__track"><figure class="car__slide" style="--c:#555"><img src="images/keys/r2-1.webp?v=20261118b" width="1200" height="800" alt="雙色蛇結鑰匙圈 全貌" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r2-2.webp?v=20261118b" width="1200" height="800" alt="雙色蛇結鑰匙圈 頂部細節" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r2-3.webp?v=20261118b" width="1200" height="800" alt="雙色蛇結鑰匙圈 中段細節" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#555"><img src="images/keys/r2-4.webp?v=20261118b" width="1200" height="800" alt="雙色蛇結鑰匙圈 底部細節" loading="lazy" decoding="async"></figure></div>
+          <button class="car__btn car__prev" type="button" aria-label="上一張">‹</button>
+          <button class="car__btn car__next" type="button" aria-label="下一張">›</button>
+          <div class="car__count"></div><div class="car__bar"><i></i></div>
+        </div>
+        <div class="kind__copy">
+          <div class="kind__no fx" aria-hidden="true">B</div>
+          <h3 data-rise>雙色蛇結鑰匙圈</h3>
+          <p class="fx">課堂 3～3.5 小時內親手完成、當場帶回的款式之一。</p>
+        </div>
+      </article>
+
+      <h3 class="menu__sub menu__sub--adv fx">以下展示的皆為進階的複雜作品</h3>
       <article class="kind">
         <div class="car fx" data-car aria-roledescription="輪播" aria-label="彩色編結吊飾照片">
           <div class="car__track"><figure class="car__slide" style="--c:#c4b1ad"><img src="images/keys/a01.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 1 張" decoding="async"></figure><figure class="car__slide" style="--c:#ded3d8"><img src="images/keys/a02.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 2 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#9a818b"><img src="images/keys/a03.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 3 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a8949c"><img src="images/keys/a04.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 4 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a69197"><img src="images/keys/a05.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 5 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a68f97"><img src="images/keys/a06.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 6 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#aa969e"><img src="images/keys/a07.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 7 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b7a0ab"><img src="images/keys/a08.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 8 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b298a1"><img src="images/keys/a09.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 9 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b89fa4"><img src="images/keys/a10.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 10 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b49fa8"><img src="images/keys/a11.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 11 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#ad9aa1"><img src="images/keys/a12.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 12 張" loading="lazy" decoding="async"></figure></div>
@@ -415,8 +450,8 @@
         </div>
         <div class="kind__copy">
           <div class="kind__no fx" aria-hidden="true">01</div>
-          <h3 data-rise>彩色編結吊飾</h3>
-          <p class="fx">色彩繽紛的編結吊飾，一圈一圈細密收緊成形，完成就是能掛上鑰匙的小作品。</p>
+          <h3 data-rise>作品展示</h3>
+          <p class="fx">色彩繽紛的編結吊飾，屬進階、高階才能完成的作品，非 3 小時課堂內容。</p>
         </div>
       </article>
 
@@ -429,8 +464,8 @@
         </div>
         <div class="kind__copy">
           <div class="kind__no fx" aria-hidden="true">02</div>
-          <h3 data-rise>鳳梨吊飾</h3>
-          <p class="fx">金黃的鳳梨紋樣搭配翠綠繩尾，掛在包包或鑰匙上特別討喜。</p>
+          <h3 data-rise>作品展示</h3>
+          <p class="fx">鳳梨紋樣編結吊飾，屬進階、高階才能完成的作品，非 3 小時課堂內容。</p>
         </div>
       </article>
 
@@ -443,15 +478,15 @@
         </div>
         <div class="kind__copy">
           <div class="kind__no fx" aria-hidden="true">03</div>
-          <h3 data-rise>雷神之鎚鑰匙圈</h3>
-          <p class="fx">灰色繩結錘頭搭配螺旋編繩握柄，硬派造型的鑰匙圈。</p>
+          <h3 data-rise>作品展示</h3>
+          <p class="fx">錘頭造型編結鑰匙圈，屬進階、高階才能完成的作品，非 3 小時課堂內容。</p>
         </div>
       </article>
 
       <div class="menu__note fx">
         <span>▸ 專業教室實作——舒適空調、專屬工作桌、老師近距離指導。</span>
         <span>▸ 全部傘繩材料提供，完成作品當場帶回。</span>
-        <span>▸ 照片為本課程的鑰匙圈作品。</span>
+        <span>▸ 「當天課堂實際會做」的款式，才是 3～3.5 小時能完成、當場帶回的；其餘為進階作品展示。</span>
       </div>
     </div>
   </section>
@@ -461,7 +496,7 @@
     <div class="gallery__header">
       <p class="eyebrow" data-rise>作品展示</p>
       <h2 id="gallery-title" class="section-title" data-rise>傘繩龍作品集</h2>
-      <p class="body-copy fx">共 44 張照片自動輪播，點選照片可放大細看。</p>
+      <p class="body-copy fx">共 44 張照片自動輪播，點選照片可放大細看。作品集包含進階、高階作品，不代表 3 小時課堂都能完成。</p>
     </div>
     <div class="gallery__stage">
 <style>

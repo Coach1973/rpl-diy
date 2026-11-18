@@ -5,230 +5,319 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="半天（約 3～3.5 小時）專業教室實作，親手完成並帶回 3 款質感傘繩鑰匙圈吊飾。個人標準 NT$1,280／人，三人同行 NT$3,000。">
 <title>傘繩 DIY｜三款鑰匙圈・半天手作教室 | 光線尺顧問有限公司</title>
+<meta property="og:title" content="傘繩 DIY｜一條傘繩，三款鑰匙圈">
+<meta property="og:description" content="半天專業教室實作，親手完成並帶回 3 款質感傘繩鑰匙圈吊飾。">
+<meta property="og:image" content="https://event.bymyway.com/curated/rpl-diy/images/keys/hero.webp?v=20261118">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #33302A;
-    --forest: #44543A;
-    --forest-deep: #2F3B29;
-    --paper: #F4EFE3;
-    --paper-deep: #FBF8F0;
-    --gold: #9C6B3D;
-    --muted: #5F584D;
-    --line: #E2D9C6;
-    --light-line: rgba(255,255,255,.24);
+    --bg-dark: #0D1511;
+    --bg-dark-2: #15211B;
+    --ink: #17201B;
+    --paper: #F1EADC;
+    --paper-2: #FAF6EC;
+    --ember: #FF7A2F;
+    --ember-text: #B2470A;   /* 淺底上的橘字（對比 ≥ 5） */
+    --gold: #F0B878;         /* 深底上的暖金字 */
+    --muted: #4A524B;
+    --line: #DDD3BF;
+    --light-line: rgba(241,234,220,.22);
+    --on-dark: rgba(241,234,220,.86);
     --serif: "Noto Serif TC", "Songti TC", "STSong", Georgia, serif;
     --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    --gutter: clamp(1.25rem, 4vw, 4.5rem);
-    /* 輪播元件用的色票 */
-    --accent: #B87A45;
-    --accent-dark: #9C6B3D;
-    --fg-light: #F4EFE3;
-    --fg-muted-light: rgba(244,239,227,.8);
-    --border-light: rgba(255,255,255,.22);
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --wrap: 1180px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    /* 作品輪播元件用的色票 */
+    --accent: #FF7A2F;
+    --fg-light: #F1EADC;
+    --fg-muted-light: rgba(241,234,220,.8);
     --radius: 2px;
-    --radius-md: 4px;
+    --radius-md: 6px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 20px; line-height: 1.8; }
-  img { display: block; width: 100%; max-width: 100%; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 20px; line-height: 1.85; }
+  img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  button { font: inherit; cursor: pointer; }
+  strong { font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; padding: .7rem 1rem; background: var(--paper); color: var(--ink); transform: translateY(-180%); }
   .skip-link:focus { transform: translateY(0); }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+  h1, h2, h3 { text-wrap: balance; }           /* 中文標題不留孤字 */
+  p { text-wrap: pretty; }
 
-  /* header */
-  .site-header { position: fixed; z-index: 20; top: 0; left: 0; width: 100%; min-height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); color: #fff; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
-  .site-header.scrolled { background: rgba(47,59,41,.94); border-bottom-color: var(--light-line); backdrop-filter: blur(10px); }
-  .brand { display: inline-flex; align-items: center; gap: .75rem; font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: .08em; }
-  .brand__mark { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; font-size: 22px; }
+  /* ---------- header ---------- */
+  .site-header { position: fixed; z-index: 30; top: 0; left: 0; width: 100%; min-height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); color: var(--paper); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
+  .site-header.scrolled { background: rgba(13,21,17,.92); border-bottom-color: var(--light-line); backdrop-filter: blur(12px); }
+  .brand { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: .1em; }
+  .brand__mark { display: grid; place-items: center; width: 44px; height: 44px; background: var(--ember); color: var(--bg-dark); border-radius: 6px; font-size: 24px; font-weight: 900; transform: rotate(-4deg); }
   .site-nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); }
-  .site-nav a { font-size: 20px; letter-spacing: .08em; padding: .3rem 0; border-bottom: 1px solid transparent; }
-  .site-nav a:hover { border-bottom-color: rgba(255,255,255,.8); }
-  .site-nav .nav-cta { border: 1px solid rgba(255,255,255,.8); padding: .35rem 1.1rem; }
-  .site-nav .nav-cta:hover { background: #fff; color: var(--forest-deep); }
-  .nav-toggle { display: none; width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.6); background: transparent; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 7px; }
+  .site-nav a { font-size: 20px; letter-spacing: .08em; padding: .3rem 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  .site-nav a:hover { border-bottom-color: var(--ember); }
+  .site-nav .nav-cta { background: var(--ember); color: var(--bg-dark); font-weight: 700; padding: .4rem 1.3rem; border-radius: 999px; border: 0; transition: transform .2s var(--ease); }
+  .site-nav .nav-cta:hover { transform: translateY(-2px); }
+  .nav-toggle { display: none; width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.5); background: transparent; border-radius: 50%; align-items: center; justify-content: center; flex-direction: column; gap: 7px; }
   .nav-toggle span { display: block; width: 24px; height: 2px; background: #fff; }
 
-  /* shared */
-  .eyebrow { margin: 0 0 1rem; font-size: 20px; letter-spacing: .16em; color: var(--gold); }
-  .section { position: relative; padding: clamp(5rem, 9vw, 9rem) var(--gutter); }
-  .section-title { margin: 0 0 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.3; }
+  /* ---------- 共用 ---------- */
+  .eyebrow { margin: 0 0 1rem; font-size: 20px; font-weight: 700; letter-spacing: .22em; color: var(--ember-text); text-transform: uppercase; }
+  .on-dark .eyebrow, .hero-content .eyebrow { color: var(--gold); }
+  .section { position: relative; padding: clamp(5rem, 9vw, 8.5rem) 0; }
+  .section-title { margin: 0 0 1.6rem; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.22; letter-spacing: .02em; }
   .body-copy { margin: 0 0 1.2rem; color: var(--muted); max-width: 34em; }
-  .section-number { position: absolute; top: 2rem; right: var(--gutter); font-family: var(--serif); font-size: 24px; color: rgba(68,84,58,.45); letter-spacing: .12em; }
-  .on-dark .section-number { color: rgba(255,255,255,.55); }
-  .on-dark .eyebrow { color: #E0B98C; }
-  .on-dark .body-copy { color: rgba(244,239,227,.86); }
-  .button { display: inline-block; padding: .85rem 2rem; border: 1px solid currentColor; font-size: 20px; letter-spacing: .1em; cursor: pointer; transition: background .2s, color .2s; background: transparent; }
+  .on-dark { background: var(--bg-dark); color: var(--paper); }
+  .on-dark .section-title { color: #fff; }
+  .on-dark .body-copy { color: var(--on-dark); }
+  .button { display: inline-block; padding: .85rem 2.1rem; border: 2px solid currentColor; border-radius: 999px; font-size: 20px; font-weight: 700; letter-spacing: .1em; transition: transform .25s var(--ease), background .2s, color .2s; background: transparent; }
+  .button:hover { transform: translateY(-3px); }
+  .button--ember { background: var(--ember); border-color: var(--ember); color: var(--bg-dark); }
+  .button--ember:hover { background: #ff9255; border-color: #ff9255; }
   .button--light { color: #fff; }
-  .button--light:hover { background: #fff; color: var(--forest-deep); }
-  .button--solid { background: var(--forest); border-color: var(--forest); color: #fff; }
-  .button--solid:hover { background: var(--forest-deep); }
-  .media-frame { overflow: hidden; background: var(--line); }
-  .media-frame img { height: 100%; object-fit: cover; }
-  .reveal { opacity: 1; }
-  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
+  .button--light:hover { background: #fff; color: var(--bg-dark); }
 
-  /* hero */
-  .hero { position: relative; min-height: max(100vh, 46rem); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--forest-deep); }
-  .hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(47,59,41,.55) 0%, rgba(47,59,41,.25) 40%, rgba(47,59,41,.8) 100%); }
-  .hero__content { position: relative; z-index: 2; padding: 9rem var(--gutter) 7rem; max-width: 56rem; }
-  .hero .eyebrow { color: #F0D7B6; }
-  .display { margin: 0 0 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(46px, 8vw, 112px); line-height: 1.12; letter-spacing: .04em; }
-  .hero__body { margin: 0 0 2.2rem; max-width: 32em; font-size: 22px; color: rgba(255,255,255,.94); }
+  /* 文字升起（招 D）＋ 進場淡入 */
+  .js [data-rise] { display: block; opacity: 0; clip-path: inset(0 0 100%); transform: translateY(28px); transition: opacity .9s var(--ease), clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+  .js [data-rise].in { opacity: 1; clip-path: inset(-0.2em -0.2em -0.35em -0.2em); transform: none; }
+  .js .fx { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s var(--ease); transition-delay: var(--d, 0ms); }
+  .js .fx.in { opacity: 1; transform: none; }
+
+  /* ---------- hero：縮框開場（招 A） ---------- */
+  .hero-stage { position: relative; height: 230vh; background: var(--bg-dark); }
+  .hero-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .hero-frame { position: relative; width: 100vw; height: 100vh; overflow: hidden; border-radius: 0; background: #000; will-change: width, height; }
+  .hero-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-veil { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, rgba(8,12,10,.66) 0%, rgba(8,12,10,.38) 30%, rgba(8,12,10,.72) 58%, rgba(8,12,10,.94) 100%); }
+  .hero-content { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 clamp(1.4rem, 5vw, 4.5rem) clamp(2rem, 6vh, 4.5rem); max-width: 62rem; color: #fff; }
+  .display { margin: 0 0 1.2rem; font-family: var(--serif); font-weight: 900; font-size: clamp(46px, 7.4vw, 108px); line-height: 1.1; letter-spacing: .03em; }
+  .display em { font-style: normal; color: #FF8A45; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+  .display, .hero__body { text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+  .hero__body { margin: 0 0 1.8rem; max-width: 30em; font-size: 22px; color: rgba(255,255,255,.94); }
   .hero__btns { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .hero__index { position: absolute; z-index: 2; right: var(--gutter); bottom: 2.2rem; font-family: var(--serif); letter-spacing: .14em; color: rgba(255,255,255,.8); }
+  .hero-side { position: absolute; z-index: 3; right: clamp(1rem, 3vw, 2.5rem); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: .5em; font-family: var(--serif); font-size: 22px; color: rgba(255,255,255,.82); }
+  .hero-cue { position: absolute; z-index: 3; right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1.5rem, 5vh, 3.5rem); font-size: 20px; letter-spacing: .2em; color: rgba(255,255,255,.85); }
+  .hero-cue::after { content: ""; display: block; width: 2px; height: 56px; margin: .6rem auto 0; background: linear-gradient(var(--ember), transparent); animation: cue 2s infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
-  /* story */
-  .story { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-  .story__media { aspect-ratio: 4/5; }
-  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 2rem 0; background: var(--line); border: 1px solid var(--line); }
-  .specs div { background: var(--paper-deep); padding: .9rem 1.1rem; }
-  .specs dt { color: var(--gold); letter-spacing: .1em; }
+  /* ---------- 跑馬燈（招 C） ---------- */
+  .marquee { overflow: hidden; background: var(--ember); color: var(--bg-dark); padding: 1.1rem 0; border-block: 2px solid var(--bg-dark); }
+  .marquee__track { display: flex; width: max-content; animation: mq 30s linear infinite; animation-play-state: paused; }
+  .marquee.is-active .marquee__track { animation-play-state: running; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__track span { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: .12em; white-space: nowrap; padding-right: 1.4rem; }
+  .marquee__track span::after { content: "✦"; margin-left: 1.4rem; font-size: .6em; vertical-align: .2em; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* ---------- 數字（招 B：滾輪） ---------- */
+  .stats { background: var(--bg-dark); color: var(--paper); padding: clamp(4rem, 7vw, 6.5rem) 0; }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--light-line); border-bottom: 1px solid var(--light-line); }
+  .stat { padding: 2.2rem 1.4rem 2rem; border-right: 1px solid var(--light-line); }
+  .stat:last-child { border-right: 0; }
+  .stat__num { font-family: var(--serif); font-weight: 900; font-size: clamp(54px, 6.4vw, 92px); line-height: 1; color: var(--ember); height: 1em; display: flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
+  .stat__num .pre, .stat__num .suf { font-size: .42em; line-height: 1.5; color: var(--gold); padding: 0 .2em; }
+  .stat__label { margin: .9rem 0 0; color: var(--on-dark); }
+  .stat-digit { display: inline-block; width: .62em; height: 1em; overflow: hidden; }
+  .stat-reel { display: block; transform: translateY(calc(var(--end) * -1em)); }
+  .stat-reel > span { display: block; height: 1em; line-height: 1; text-align: center; }
+  [data-motion=ready] .stat-reel { transform: translateY(0); }
+  [data-motion=running] .stat-reel { transition: transform 1.1s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--stat) * 70ms + var(--pos) * 45ms); }
+
+  /* ---------- story ---------- */
+  .story { background: var(--paper); }
+  .story__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .story__media { position: relative; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; background: var(--line); }
+  .story__media img { width: 100%; height: 100%; object-fit: cover; }
+  .story__media::after { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(255,255,255,.7); border-radius: 3px; pointer-events: none; }
+  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 2rem 0; background: var(--line); border: 2px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .specs div { background: var(--paper-2); padding: .9rem 1.2rem; }
+  .specs dt { color: var(--ember-text); font-weight: 700; letter-spacing: .1em; }
   .specs dd { margin: 0; font-weight: 700; }
-  .specs { margin-left: 0; }
-  .note-line { padding-left: 1.2rem; border-left: 3px solid var(--gold); color: var(--muted); }
+  .note-line { padding-left: 1.2rem; border-left: 4px solid var(--ember); color: var(--muted); }
 
-  /* menu / three keychains */
-  .menu { background: var(--paper-deep); }
-  .menu__header { max-width: 48rem; margin-bottom: 3.5rem; }
-  .menu__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); }
-  .knot { background: var(--paper); border: 1px solid var(--line); }
-  .knot .media-frame { aspect-ratio: 4/3; }
-  .knot__body { padding: 1.6rem 1.6rem 2rem; }
-  .knot__no { font-family: var(--serif); font-size: 24px; color: var(--gold); letter-spacing: .12em; }
-  .knot h3 { margin: .3rem 0 .6rem; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.35; }
-  .knot p { margin: 0; color: var(--muted); }
-  .menu__note { margin-top: 2.5rem; display: grid; gap: .4rem; color: var(--muted); }
+  /* ---------- 三款 ---------- */
+  .menu { background: var(--paper-2); }
+  .menu__header { max-width: 48rem; margin-bottom: 4rem; }
+  .kind { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .kind:nth-of-type(even) { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+  .kind:nth-of-type(even) .car { order: 2; }
+  .kind__no { font-family: var(--serif); font-weight: 900; font-size: clamp(84px, 11vw, 150px); line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--ember); margin: 0 0 .4rem; }
+  .kind h3 { margin: 0 0 .8rem; font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.3; }
+  .kind p { margin: 0; color: var(--muted); }
+  .menu__note { display: grid; gap: .4rem; color: var(--muted); padding-top: 2rem; border-top: 1px solid var(--line); }
 
-  /* gallery */
-  .gallery { background: var(--forest-deep); color: var(--paper); }
+  /* 作品輪播（左右滑動） */
+  .car { position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-dark); box-shadow: 0 20px 50px -20px rgba(13,21,17,.55); }
+  .car__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .car__track::-webkit-scrollbar { display: none; }
+  .car__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 3 / 2; background: var(--c, #222); }
+  .car__slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+  .car__slide img.ok { opacity: 1; }
+  .car__btn { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 0; background: rgba(13,21,17,.55); color: #fff; font-size: 34px; line-height: 1; padding-bottom: 5px; display: grid; place-items: center; transition: background .2s, transform .2s var(--ease); }
+  .car__btn:hover { background: var(--ember); color: var(--bg-dark); transform: translateY(-50%) scale(1.08); }
+  .car__prev { left: 14px; } .car__next { right: 14px; }
+  .car__count { position: absolute; z-index: 3; left: 14px; bottom: 16px; padding: 2px 14px; border-radius: 999px; background: rgba(13,21,17,.62); color: #fff; font-weight: 700; letter-spacing: .06em; pointer-events: none; }
+  .car__bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.18); pointer-events: none; }
+  .car__bar i { display: block; height: 100%; width: 0; background: var(--ember); transition: width .4s var(--ease); }
+
+  /* ---------- gallery（原 44 張作品輪播，沿用） ---------- */
+  .gallery { background: var(--bg-dark-2); color: var(--paper); }
   .gallery__header { max-width: 48rem; margin-bottom: 2.5rem; }
   .gallery .section-title { color: #fff; }
   .gallery__stage { max-width: 1180px; margin: 0 auto; }
+  .gallery__stage .stage { box-shadow: 0 10px 40px rgba(0,0,0,.45); border-radius: var(--radius-md); }
+  /* 作品輪播按鈕：被 .stage button{background:none} 蓋掉底色，在亮色照片上看不清楚，這裡補回深色半透明底 */
+  .gallery__stage .stage .st-btn, .gallery__stage .stage .st-play { background: rgba(13,21,17,.66); color: #fff; }
+  .gallery__stage .stage .st-btn:hover, .gallery__stage .stage .st-play:hover { background: var(--ember); color: var(--bg-dark); }
 
-  /* who */
-  .who__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
-  .who__item { padding: 2rem 2rem 2rem 0; border-bottom: 1px solid var(--line); }
-  .who__item:nth-child(odd) { border-right: 1px solid var(--line); }
-  .who__item:nth-child(even) { padding-left: 2rem; }
-  .who__item h3 { margin: 0 0 .4rem; font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.45; }
+  /* ---------- who ---------- */
+  .who { background: var(--paper); }
+  .who__grid { display: grid; grid-template-columns: 1fr 1fr; counter-reset: w; border-top: 2px solid var(--ink); }
+  .who__item { position: relative; padding: 2.2rem 2rem 2.2rem 5.2rem; border-bottom: 1px solid var(--line); counter-increment: w; }
+  .who__item:nth-child(odd) { border-right: 1px solid var(--line); padding-left: 5.2rem; }
+  .who__item::before { content: "0" counter(w); position: absolute; left: 0; top: 1.9rem; width: 4.6rem; text-align: center; font-family: var(--serif); font-weight: 900; font-size: 38px; color: var(--ember-text); }
+  .who__item:nth-child(even) { padding-left: 6.2rem; }
+  .who__item:nth-child(even)::before { left: 1rem; }
+  .who__item h3 { margin: 0 0 .4rem; font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.5; }
   .who__item p { margin: 0; color: var(--muted); }
 
-  /* instructor */
-  .instructor { background: var(--forest); color: var(--paper); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-  .instructor__media { aspect-ratio: 4/3; }
-  .instructor h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.2; }
-  .instructor .en { margin: .2rem 0 1.2rem; letter-spacing: .12em; color: rgba(244,239,227,.8); }
+  /* ---------- instructor ---------- */
+  .instructor { background: var(--bg-dark-2); color: var(--paper); }
+  .instructor__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .instructor__media { aspect-ratio: 4/3; border-radius: 6px; overflow: hidden; background: #000; }
+  .instructor__media img { width: 100%; height: 100%; object-fit: cover; }
+  .instructor h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.15; color: #fff; }
+  .instructor .en { margin: .2rem 0 1.2rem; letter-spacing: .14em; color: var(--gold); }
   .tags { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
-  .tags li { padding: .1rem .9rem; border: 1px solid rgba(255,255,255,.5); }
-  .instructor p { color: rgba(244,239,227,.9); }
-  .instructor blockquote { margin: 1.6rem 0 0; padding-left: 1.2rem; border-left: 3px solid #E0B98C; font-family: var(--serif); font-size: 24px; line-height: 1.7; }
+  .tags li { padding: .1rem 1rem; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; }
+  .instructor p { color: var(--on-dark); }
+  .instructor blockquote { margin: 1.8rem 0 0; padding-left: 1.3rem; border-left: 4px solid var(--ember); font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.7; color: #fff; }
 
-  /* pricing */
-  .pricing { background: var(--paper-deep); }
-  .pricing__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); max-width: 60rem; margin-top: 2.5rem; }
-  .plan { padding: 2.4rem 2rem; background: var(--paper); border: 1px solid var(--line); }
-  .plan--hot { background: var(--forest); color: var(--paper); border-color: var(--forest); }
-  .plan__tag { display: inline-block; margin-bottom: .6rem; padding: 0 .8rem; border: 1px solid rgba(255,255,255,.6); letter-spacing: .08em; }
-  .plan h3 { margin: 0 0 .6rem; font-family: var(--serif); font-weight: 500; font-size: 30px; }
-  .plan__price { font-family: var(--serif); font-size: clamp(44px, 5vw, 60px); line-height: 1.1; color: var(--gold); }
-  .plan--hot .plan__price { color: #F0D7B6; }
+  /* ---------- pricing ---------- */
+  .pricing { background: var(--paper-2); }
+  .pricing__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); max-width: 62rem; margin-top: 2.5rem; }
+  .plan { padding: 2.6rem 2.2rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
+  .plan--hot { background: var(--bg-dark); color: var(--paper); border-color: var(--bg-dark); box-shadow: 8px 8px 0 var(--ember); }
+  .plan__tag { display: inline-block; margin-bottom: .6rem; padding: 0 1rem; border-radius: 999px; background: var(--ember); color: var(--bg-dark); font-weight: 700; letter-spacing: .08em; }
+  .plan h3 { margin: 0 0 .6rem; font-family: var(--serif); font-weight: 900; font-size: 30px; }
+  .plan__price { font-family: var(--serif); font-weight: 900; font-size: clamp(46px, 5.2vw, 64px); line-height: 1.1; color: var(--ember-text); }
+  .plan--hot .plan__price { color: var(--ember); }
   .plan__unit { margin: .2rem 0 1.4rem; color: var(--muted); }
-  .plan--hot .plan__unit { color: rgba(244,239,227,.85); }
+  .plan--hot .plan__unit { color: var(--on-dark); }
   .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-  .plan li { padding-left: 1.4rem; position: relative; }
-  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
-  .plan--hot li::before { color: #F0D7B6; }
+  .plan li { padding-left: 1.5rem; position: relative; }
+  .plan li::before { content: "✦"; position: absolute; left: 0; font-size: .7em; top: .35em; color: var(--ember-text); }
+  .plan--hot li::before { color: var(--ember); }
 
-  /* online course */
+  /* ---------- online ---------- */
   .online { background: var(--paper); }
-  .coming { display: inline-block; margin: 0 0 1.2rem; padding: .1rem 1.1rem; background: var(--gold); color: #fff; letter-spacing: .12em; font-weight: 700; }
+  .coming { display: inline-block; margin: 0 0 1.2rem; padding: .1rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); letter-spacing: .12em; font-weight: 700; }
   .online__prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin: 2.2rem 0 1.4rem; }
-  .tile { padding: 1.8rem 1.4rem; border: 1px solid var(--line); background: var(--paper-deep); text-align: center; }
-  .tile--hot { border-color: var(--gold); }
-  .tile h3 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 500; font-size: 26px; }
-  .tile .amt { font-family: var(--serif); font-size: 44px; line-height: 1.2; color: var(--gold); }
+  .tile { padding: 1.9rem 1.4rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper-2); text-align: center; }
+  .tile--hot { background: var(--ember); border-color: var(--ember); }
+  .tile h3 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: 26px; }
+  .tile .amt { font-family: var(--serif); font-weight: 900; font-size: 46px; line-height: 1.2; color: var(--ember-text); }
+  .tile--hot .amt, .tile--hot p { color: var(--bg-dark); }
   .tile .amt.sm { font-size: 30px; }
   .tile p { margin: .3rem 0 0; color: var(--muted); }
   .online__info { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); }
-  .info-card { padding: 1.8rem 1.6rem; border: 1px solid var(--line); background: var(--paper-deep); }
-  .info-card--gift { background: var(--forest); color: var(--paper); border-color: var(--forest); }
-  .info-card h3 { margin: 0 0 .8rem; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--gold); }
-  .info-card--gift h3 { color: #F0D7B6; }
+  .info-card { padding: 1.9rem 1.7rem; border: 2px solid var(--line); border-radius: 10px; background: var(--paper-2); }
+  .info-card--gift { background: var(--bg-dark); color: var(--paper); border-color: var(--bg-dark); }
+  .info-card h3 { margin: 0 0 .8rem; font-family: var(--serif); font-weight: 700; font-size: 26px; color: var(--ember-text); }
+  .info-card--gift h3 { color: var(--gold); }
   .info-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
-  .info-card li::before { content: "—"; margin-right: .6rem; color: var(--gold); }
+  .info-card li::before { content: "✦"; margin-right: .6rem; font-size: .7em; color: var(--ember-text); }
   .info-card p { margin: 0; }
 
-  /* registration */
-  .visit { background: var(--forest-deep); color: var(--paper); }
+  /* ---------- registration ---------- */
   .visit .section-title { color: #fff; }
   .sessions { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); margin: 2rem 0 3rem; }
-  .session { padding: 1.6rem 1.8rem; border: 1px solid var(--light-line); }
-  .session h3 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: 28px; }
-  .session p { margin: 0 0 .5rem; color: rgba(244,239,227,.88); }
-  .session p a { text-decoration: underline; text-underline-offset: 4px; color: #E0B98C; }
+  .session { position: relative; padding: 1.8rem 1.9rem; border: 1px solid var(--light-line); border-radius: 10px; background: rgba(255,255,255,.04); }
+  .session h3 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 900; font-size: 30px; color: #fff; }
+  .session p { margin: 0 0 .5rem; color: var(--on-dark); }
+  .session p a { text-decoration: underline; text-underline-offset: 4px; color: var(--gold); }
+  .session__badge { display: none; position: absolute; top: 1.2rem; right: 1.2rem; padding: 0 1rem; border-radius: 999px; background: var(--paper); color: var(--bg-dark); font-weight: 700; }
+  .session.done { opacity: .55; }
+  .session.done .session__badge { display: block; }
+  .sessions__next { display: none; grid-column: 1 / -1; text-align: center; padding: 1.2rem; border: 1px dashed var(--gold); border-radius: 10px; color: var(--gold); font-weight: 700; }
+  .sessions.all-done .sessions__next { display: block; }
   .visit__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-  .steps li { position: relative; padding: 0 0 1.6rem 4rem; counter-increment: s; }
-  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: #E0B98C; }
-  .steps strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 26px; color: #fff; }
-  .steps span { color: rgba(244,239,227,.88); }
-  .bank { padding: 2rem; border: 1px solid var(--light-line); background: rgba(255,255,255,.05); }
-  .bank h3 { margin: 0 0 1.2rem; font-family: var(--serif); font-weight: 500; font-size: 28px; color: #E0B98C; }
+  .steps li { position: relative; padding: 0 0 1.7rem 4.4rem; counter-increment: s; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: -.2rem; font-family: var(--serif); font-weight: 900; font-size: 38px; line-height: 1.2; color: var(--ember); }
+  .steps strong { display: block; font-family: var(--serif); font-weight: 700; font-size: 26px; color: #fff; }
+  .steps span { color: var(--on-dark); }
+  .bank { padding: 2.1rem; border: 1px solid var(--light-line); border-radius: 10px; background: rgba(255,255,255,.05); }
+  .bank h3 { margin: 0 0 1.2rem; font-family: var(--serif); font-weight: 700; font-size: 28px; color: var(--gold); }
   .bank dl { margin: 0; display: grid; gap: .8rem; }
-  .bank dt { color: rgba(244,239,227,.78); }
+  .bank dt { color: rgba(241,234,220,.78); }
   .bank dd { margin: 0; font-size: 24px; font-weight: 700; color: #fff; word-break: break-all; }
-  .bank__note { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--light-line); color: rgba(244,239,227,.9); }
-  .line-box { margin-top: 3rem; padding: 1.6rem 1.8rem; border: 1px solid rgba(6,199,85,.6); display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+  .bank__note { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--light-line); color: var(--on-dark); }
+  .line-box { margin-top: 3rem; padding: 1.7rem 1.9rem; border: 2px solid #06C755; border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
   .line-box p { margin: 0; flex: 1 1 18rem; }
   .line-box .button { background: #06C755; border-color: #06C755; color: #fff; }
-  .line-box .button:hover { filter: brightness(1.08); }
-  .reg-note { margin-top: 1.4rem; color: rgba(244,239,227,.88); }
+  .reg-note { margin-top: 1.4rem; color: var(--on-dark); }
 
-  /* faq */
-  .faq { background: var(--paper-deep); }
-  .faq__list { max-width: 54rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+  /* ---------- faq ---------- */
+  .faq { background: var(--paper-2); }
+  .faq__list { max-width: 54rem; margin-top: 2rem; border-top: 2px solid var(--ink); }
   .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 1.3rem 3rem 1.3rem 0; position: relative; font-family: var(--serif); font-size: 26px; line-height: 1.5; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.4rem 3rem 1.4rem 0; position: relative; font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.5; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; position: absolute; right: .4rem; top: 1rem; font-size: 34px; color: var(--gold); }
-  .faq details[open] summary::after { content: "−"; }
+  .faq summary::after { content: "+"; position: absolute; right: .4rem; top: 1rem; font-size: 36px; color: var(--ember-text); transition: transform .3s var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0 0 1.4rem; color: var(--muted); }
 
-  footer { padding: 3.5rem var(--gutter); background: var(--forest-deep); color: rgba(244,239,227,.9); text-align: center; border-top: 1px solid var(--light-line); }
-  footer .f1 { font-family: var(--serif); font-size: 24px; margin-bottom: .4rem; }
-  footer .f2 { color: rgba(244,239,227,.72); }
+  footer { padding: 3.5rem var(--gutter); background: var(--bg-dark); color: var(--on-dark); text-align: center; border-top: 1px solid var(--light-line); }
+  footer .f1 { font-family: var(--serif); font-weight: 700; font-size: 24px; margin-bottom: .4rem; }
+  footer .f2 { color: rgba(241,234,220,.75); }
 
-  /* carousel host tweaks */
-  .gallery__stage .stage { box-shadow: 0 10px 40px rgba(0,0,0,.45); border-radius: var(--radius-md); }
+  /* ---------- 右側段落小點＋回頂端（⑲） ---------- */
+  .dots { position: fixed; z-index: 25; right: 18px; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; gap: 14px; }
+  .dots a { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ember); background: transparent; transition: background .2s, transform .2s; }
+  .dots a.on { background: var(--ember); transform: scale(1.25); }
+  .dots a span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 0 12px; border-radius: 999px; background: var(--bg-dark); color: var(--paper); font-size: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .dots a:hover span, .dots a:focus-visible span { opacity: 1; }
+  @media (min-width: 1200px) { .dots { display: flex; } .hero-side { right: 76px; } .hero-cue { right: 76px; } }
+  .totop { position: fixed; z-index: 25; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--ember); color: var(--bg-dark); font-size: 28px; font-weight: 700; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s var(--ease); }
+  .totop.on { opacity: 1; pointer-events: auto; transform: none; }
 
   @media (max-width: 1000px) {
-    .site-nav { position: absolute; top: 84px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.4rem var(--gutter) 1.8rem; background: rgba(47,59,41,.97); border-bottom: 1px solid var(--light-line); display: none; }
+    .site-nav { position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.4rem var(--gutter) 1.8rem; background: rgba(13,21,17,.97); border-bottom: 1px solid var(--light-line); display: none; }
     .site-nav.open { display: flex; }
     .nav-toggle { display: flex; }
-    .story, .instructor, .visit__grid { grid-template-columns: 1fr; }
+    .story__grid, .instructor__grid, .visit__grid { grid-template-columns: 1fr; }
     .story__media { aspect-ratio: 4/3; }
-    .menu__grid, .online__prices { grid-template-columns: 1fr; }
-    .menu__grid { max-width: 34rem; }
-    .online__info, .sessions, .pricing__grid { grid-template-columns: 1fr; }
-    .who__grid { grid-template-columns: 1fr; }
-    .who__item, .who__item:nth-child(even) { padding: 1.6rem 0; border-right: 0 !important; }
+    .kind, .kind:nth-of-type(even) { grid-template-columns: 1fr; }
+    .kind:nth-of-type(even) .car { order: 0; }
+    .online__prices, .online__info, .sessions, .pricing__grid, .who__grid { grid-template-columns: 1fr; }
+    .stats__grid { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--light-line); }
+    .who__item, .who__item:nth-child(even) { border-right: 0 !important; padding-left: 5.2rem; }
+    .who__item:nth-child(even)::before { left: 0; }
+    .hero-side { display: none; }
   }
   @media (max-width: 560px) {
     .brand .brand__text { display: none; }
-    .hero__content { padding: 8rem var(--gutter) 6rem; }
     .specs { grid-template-columns: 1fr; }
+    .car__btn { width: 48px; height: 48px; font-size: 30px; }
+    .hero-cue { display: none; }
+    .stats__grid { grid-template-columns: 1fr; }
+    .stat, .stat:nth-child(2) { display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem .4rem; border-right: 0; border-bottom: 1px solid var(--light-line); }
+    .stat:last-child { border-bottom: 0; }
+    .stat__num { flex: 0 0 auto; min-width: 5.2em; font-size: 56px; }
+    .stat__label { margin: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .js [data-rise], .js .fx { opacity: 1; clip-path: none; transform: none; transition: none; }
+    .marquee__track { animation: none; }
+    .hero-cue::after { animation: none; }
   }
 </style>
 </head>
@@ -242,7 +331,7 @@
   </a>
   <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟導覽"><span></span><span></span></button>
   <nav class="site-nav" id="siteNav" aria-label="主導覽">
-    <a href="#menu">課程</a>
+    <a href="#menu">款式</a>
     <a href="#gallery">作品</a>
     <a href="#pricing">方案</a>
     <a href="#online-course">線上課程</a>
@@ -252,85 +341,127 @@
 
 <main id="main">
 
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <img class="hero__media" src="images/works/l/work-08.webp" alt="傘繩龍作品集的鑰匙圈吊飾">
-    <div class="hero__veil"></div>
-    <div class="hero__content">
-      <p class="eyebrow reveal">半天課程・親手帶回 3 款鑰匙圈</p>
-      <h1 id="hero-title" class="display reveal">一條傘繩，<br>三款鑰匙圈</h1>
-      <p class="hero__body reveal">半天（約 3～3.5 小時）專業教室實作，從零學會傘繩編結，親手完成並帶回 3 款質感傘繩鑰匙圈吊飾。</p>
-      <div class="hero__btns reveal">
-        <a class="button button--light" href="#menu">看課程內容</a>
-        <a class="button button--light" href="#visit">立即報名</a>
+  <div class="hero-stage" id="hero" data-label="開場">
+    <div class="hero-sticky">
+      <section class="hero-frame" id="heroFrame" aria-labelledby="hero-title">
+        <img src="images/keys/hero.webp?v=20261118" alt="色彩鮮明的傘繩編結吊飾，在暗色背景上一字排開" width="1566" height="1046" fetchpriority="high">
+        <div class="hero-veil"></div>
+        <div class="hero-side" aria-hidden="true">半天手作・親手帶回</div>
+        <div class="hero-content">
+          <p class="eyebrow" data-rise data-hero>半天課程・親手帶回 3 款鑰匙圈</p>
+          <h1 id="hero-title" class="display"><span data-rise data-hero style="--d:120ms">一條傘繩，</span><span data-rise data-hero style="--d:260ms">三款<em>鑰匙圈</em></span></h1>
+          <p class="hero__body" data-rise data-hero style="--d:420ms">半天（約 3～3.5 小時）專業教室實作，從零學會傘繩編結，親手完成並帶回 3 款質感傘繩鑰匙圈吊飾。</p>
+          <div class="hero__btns" data-rise data-hero style="--d:560ms">
+            <a class="button button--ember" href="#visit">立即報名</a>
+            <a class="button button--light" href="#menu">看三款作品</a>
+          </div>
+        </div>
+        <div class="hero-cue" aria-hidden="true">SCROLL</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee__track" id="mqTrack">
+      <span>親手編結</span><span>當場帶走</span><span>全部材料提供</span><span>老師一步一步帶</span><span>半天教室實作</span><span>550 磅傘繩</span>
+    </div>
+  </div>
+
+  <section class="stats" id="stats" data-label="數字" aria-label="課程重點數字">
+    <div class="wrap">
+      <div class="stats__grid" id="statsGrid" data-motion="static">
+        <div class="stat"><div class="stat__num" data-val="3" data-suf="款"><span>3</span><span class="suf">款</span></div><p class="stat__label">鑰匙圈吊飾，親手完成帶回家</p></div>
+        <div class="stat"><div class="stat__num" data-val="550" data-suf="磅"><span>550</span><span class="suf">磅</span></div><p class="stat__label">傘繩承重規格，不是裝飾是裝備</p></div>
+        <div class="stat"><div class="stat__num" data-val="1280" data-pre="NT$"><span class="pre">NT$</span><span>1280</span></div><p class="stat__label">個人標準方案，每人</p></div>
+        <div class="stat"><div class="stat__num" data-val="1000" data-pre="NT$"><span class="pre">NT$</span><span>1000</span></div><p class="stat__label">三人同行，平均每人</p></div>
       </div>
     </div>
-    <div class="hero__index" aria-hidden="true">01 — 09</div>
   </section>
 
-  <section class="section story" id="story" aria-labelledby="story-title">
-    <div class="story__media media-frame reveal">
-      <img src="images/works/m/work-01.webp" alt="傘繩骰子鑰匙圈">
+  <section class="section story" id="story" data-label="認識傘繩" aria-labelledby="story-title">
+    <div class="wrap story__grid">
+      <div class="story__media fx">
+        <img src="images/keys/story.webp?v=20261118" alt="灰色繩結錘頭搭配編繩握柄的傘繩鑰匙圈，攤在桌面上" width="1566" height="1046" loading="lazy" decoding="async">
+      </div>
+      <div class="story__copy">
+        <p class="eyebrow" data-rise>認識傘繩</p>
+        <h2 id="story-title" class="section-title"><span data-rise style="--d:80ms">傘繩是什麼？</span><span data-rise style="--d:200ms">不是裝飾，是裝備</span></h2>
+        <p class="body-copy fx">傘繩（Paracord，傘兵繩）源自軍用降落傘，輕量、高承重、耐磨，是經得起考驗的專業繩材。這堂課教的是<strong>實用編結</strong>——打出來的是可以掛鑰匙、裝備，真正派得上用場的東西。</p>
+        <dl class="specs fx">
+          <div><dt>承重</dt><dd>550 磅規格</dd></div>
+          <div><dt>材質</dt><dd>尼龍編織芯</dd></div>
+          <div><dt>用途</dt><dd>隨身 · 職場 · 餽贈</dd></div>
+          <div><dt>特性</dt><dd>耐磨 · 防水 · 輕量</dd></div>
+        </dl>
+        <p class="note-line fx">在舒適的專業教室裡動手編，不是走馬看花的體驗課——打出來的每一件都是可以實際使用的作品。</p>
+      </div>
     </div>
-    <div class="story__copy">
-      <p class="eyebrow reveal">認識傘繩</p>
-      <h2 id="story-title" class="section-title reveal">傘繩是什麼？<br>不是裝飾，是裝備</h2>
-      <p class="body-copy reveal">傘繩（Paracord，傘兵繩）源自軍用降落傘，輕量、高承重、耐磨，是經得起考驗的專業繩材。這堂課教的是<strong>實用編結</strong>——打出來的是可以掛鑰匙、裝備，真正派得上用場的東西。</p>
-      <dl class="specs reveal">
-        <div><dt>承重</dt><dd>550 磅規格</dd></div>
-        <div><dt>材質</dt><dd>尼龍編織芯</dd></div>
-        <div><dt>用途</dt><dd>隨身 · 職場 · 餽贈</dd></div>
-        <div><dt>特性</dt><dd>耐磨 · 防水 · 輕量</dd></div>
-      </dl>
-      <p class="note-line reveal">在舒適的專業教室裡動手編，不是走馬看花的體驗課——打出來的每一件都是可以實際使用的作品。</p>
-    </div>
-    <span class="section-number" aria-hidden="true">02</span>
   </section>
 
-  <section class="section menu" id="menu" aria-labelledby="menu-title">
-    <div class="menu__header">
-      <p class="eyebrow reveal">課程內容</p>
-      <h2 id="menu-title" class="section-title reveal">半天（約 3～3.5 小時），<br>帶回 3 款鑰匙圈吊飾</h2>
-      <p class="body-copy reveal">老師全程一步一步帶著你，從計量、燒結、收邊的基礎技術開始，確保每個人都能完成自己的作品。</p>
-    </div>
-    <div class="menu__grid">
-      <article class="knot reveal">
-        <div class="media-frame"><img src="images/works/m/work-11.webp" alt="傘繩鑰匙圈吊飾"></div>
-        <div class="knot__body">
-          <div class="knot__no">第一款</div>
-          <h3>索羅門結</h3>
-          <p>了解傘繩規格與特性，學習計量、燒結、收邊等基礎技術，從索羅門結鑰匙圈吊飾開始動手。</p>
+  <section class="section menu" id="menu" data-label="三款作品" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu__header">
+        <p class="eyebrow" data-rise>課程內容</p>
+        <h2 id="menu-title" class="section-title"><span data-rise style="--d:80ms">半天（約 3～3.5 小時），</span><span data-rise style="--d:200ms">帶回 3 款鑰匙圈吊飾</span></h2>
+        <p class="body-copy fx">老師全程一步一步帶著你，從計量、燒結、收邊的基礎技術開始，確保每個人都能完成自己的作品。左右滑動、或按兩側箭頭，看看你會帶回什麼。</p>
+      </div>
+
+      <article class="kind">
+        <div class="car fx" data-car aria-roledescription="輪播" aria-label="彩色編結吊飾照片">
+          <div class="car__track"><figure class="car__slide" style="--c:#c4b1ad"><img src="images/keys/a01.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 1 張" decoding="async"></figure><figure class="car__slide" style="--c:#ded3d8"><img src="images/keys/a02.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 2 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#9a818b"><img src="images/keys/a03.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 3 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a8949c"><img src="images/keys/a04.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 4 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a69197"><img src="images/keys/a05.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 5 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a68f97"><img src="images/keys/a06.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 6 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#aa969e"><img src="images/keys/a07.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 7 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b7a0ab"><img src="images/keys/a08.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 8 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b298a1"><img src="images/keys/a09.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 9 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b89fa4"><img src="images/keys/a10.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 10 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b49fa8"><img src="images/keys/a11.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 11 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#ad9aa1"><img src="images/keys/a12.webp?v=20261118" width="1566" height="1046" alt="彩色編結吊飾 第 12 張" loading="lazy" decoding="async"></figure></div>
+          <button class="car__btn car__prev" type="button" aria-label="上一張">‹</button>
+          <button class="car__btn car__next" type="button" aria-label="下一張">›</button>
+          <div class="car__count"></div><div class="car__bar"><i></i></div>
+        </div>
+        <div class="kind__copy">
+          <div class="kind__no fx" aria-hidden="true">01</div>
+          <h3 data-rise>彩色編結吊飾</h3>
+          <p class="fx">色彩繽紛的編結吊飾，一圈一圈細密收緊成形，完成就是能掛上鑰匙的小作品。</p>
         </div>
       </article>
-      <article class="knot reveal">
-        <div class="media-frame"><img src="images/works/m/work-09.webp" alt="傘繩鑰匙圈吊飾"></div>
-        <div class="knot__body">
-          <div class="knot__no">第二款</div>
-          <h3>DNA 螺旋結</h3>
-          <p>從起頭到收尾，老師全程一步一步帶著你，確保每個人都能完成紮實、好看的 DNA 螺旋結吊飾。</p>
+
+      <article class="kind">
+        <div class="car fx" data-car aria-roledescription="輪播" aria-label="鳳梨吊飾照片">
+          <div class="car__track"><figure class="car__slide" style="--c:#a89c93"><img src="images/keys/b01.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 1 張" decoding="async"></figure><figure class="car__slide" style="--c:#948d7f"><img src="images/keys/b02.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 2 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a89d92"><img src="images/keys/b03.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 3 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#a1968a"><img src="images/keys/b04.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 4 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#9e9682"><img src="images/keys/b05.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 5 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#958c82"><img src="images/keys/b06.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 6 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#ab9a93"><img src="images/keys/b07.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 7 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b1a6a1"><img src="images/keys/b08.webp?v=20261118" width="1566" height="1046" alt="鳳梨吊飾 第 8 張" loading="lazy" decoding="async"></figure></div>
+          <button class="car__btn car__prev" type="button" aria-label="上一張">‹</button>
+          <button class="car__btn car__next" type="button" aria-label="下一張">›</button>
+          <div class="car__count"></div><div class="car__bar"><i></i></div>
+        </div>
+        <div class="kind__copy">
+          <div class="kind__no fx" aria-hidden="true">02</div>
+          <h3 data-rise>鳳梨吊飾</h3>
+          <p class="fx">金黃的鳳梨紋樣搭配翠綠繩尾，掛在包包或鑰匙上特別討喜。</p>
         </div>
       </article>
-      <article class="knot reveal">
-        <div class="media-frame"><img src="images/works/m/work-06.webp" alt="傘繩鑰匙圈吊飾"></div>
-        <div class="knot__body">
-          <div class="knot__no">第三款</div>
-          <h3>進階雙面 DNA 結</h3>
-          <p>學會基礎後，挑戰進階的雙面 DNA 結，完成第三款質感傘繩鑰匙圈吊飾。</p>
+
+      <article class="kind">
+        <div class="car fx" data-car aria-roledescription="輪播" aria-label="雷神之鎚鑰匙圈照片">
+          <div class="car__track"><figure class="car__slide" style="--c:#865545"><img src="images/keys/c01.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 1 張" decoding="async"></figure><figure class="car__slide" style="--c:#c7b4b4"><img src="images/keys/c02.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 2 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#c5b2b0"><img src="images/keys/c03.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 3 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#b4a09c"><img src="images/keys/c04.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 4 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#cdbaba"><img src="images/keys/c05.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 5 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#d5c3c3"><img src="images/keys/c06.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 6 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#d2bfbf"><img src="images/keys/c07.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 7 張" loading="lazy" decoding="async"></figure><figure class="car__slide" style="--c:#e0cdcd"><img src="images/keys/c08.webp?v=20261118" width="1566" height="1046" alt="雷神之鎚鑰匙圈 第 8 張" loading="lazy" decoding="async"></figure></div>
+          <button class="car__btn car__prev" type="button" aria-label="上一張">‹</button>
+          <button class="car__btn car__next" type="button" aria-label="下一張">›</button>
+          <div class="car__count"></div><div class="car__bar"><i></i></div>
+        </div>
+        <div class="kind__copy">
+          <div class="kind__no fx" aria-hidden="true">03</div>
+          <h3 data-rise>雷神之鎚鑰匙圈</h3>
+          <p class="fx">灰色繩結錘頭搭配螺旋編繩握柄，硬派造型的鑰匙圈。</p>
         </div>
       </article>
+
+      <div class="menu__note fx">
+        <span>▸ 專業教室實作——舒適空調、專屬工作桌、老師近距離指導。</span>
+        <span>▸ 全部傘繩材料提供，完成作品當場帶回。</span>
+        <span>▸ 照片為本課程的鑰匙圈作品。</span>
+      </div>
     </div>
-    <div class="menu__note reveal">
-      <span>▸ 專業教室實作——舒適空調、專屬工作桌、老師近距離指導。</span>
-      <span>▸ 全部傘繩材料提供，完成作品當場帶回。</span>
-      <span>▸ 照片為傘繩龍作品集中的鑰匙圈作品。</span>
-    </div>
-    <span class="section-number" aria-hidden="true">03</span>
   </section>
 
-  <section class="section gallery on-dark" id="gallery" aria-labelledby="gallery-title">
+  <section class="section gallery on-dark" id="gallery" data-label="作品" aria-labelledby="gallery-title">
+    <div class="wrap">
     <div class="gallery__header">
-      <p class="eyebrow reveal">作品展示</p>
-      <h2 id="gallery-title" class="section-title reveal">傘繩龍作品集</h2>
-      <p class="body-copy reveal">共 44 張照片自動輪播，點選照片可放大細看。</p>
+      <p class="eyebrow" data-rise>作品展示</p>
+      <h2 id="gallery-title" class="section-title" data-rise>傘繩龍作品集</h2>
+      <p class="body-copy fx">共 44 張照片自動輪播，點選照片可放大細看。</p>
     </div>
     <div class="gallery__stage">
 <style>
@@ -703,157 +834,163 @@
   show(0);
 })();
 </script>
-
     </div>
-    <span class="section-number" aria-hidden="true">04</span>
+    </div>
   </section>
 
-  <section class="section who" id="who" aria-labelledby="who-title">
-    <p class="eyebrow reveal">適合誰</p>
-    <h2 id="who-title" class="section-title reveal">這堂課是為你設計的</h2>
-    <div class="who__grid">
-      <div class="who__item reveal">
-        <h3>忙碌工作之餘，想靜下心動手做點什麼的你</h3>
-        <p>不想只是滑手機放空，想要一段專注動手、真正帶走成果的時間。</p>
-      </div>
-      <div class="who__item reveal">
-        <h3>想學一項展現細節品味的手作技能的你</h3>
-        <p>傘繩編結講究精準與耐心，學會了就是隨身可用的專業配件。</p>
-      </div>
-      <div class="who__item reveal">
-        <h3>想帶團隊一起動手、建立默契的你</h3>
-        <p>三人同行只要 NT$3,000（平均每人 NT$1,000），揪同事或夥伴一起來，專業教室裡動手做作品。</p>
-      </div>
-      <div class="who__item reveal">
-        <h3>喜歡職人工藝、扎實質感、細節講究的你</h3>
-        <p>精準規格、專業材質、硬派質感——這就是你想要的那種作品美學。</p>
+  <section class="section who" id="who" data-label="適合誰" aria-labelledby="who-title">
+    <div class="wrap">
+      <p class="eyebrow" data-rise>適合誰</p>
+      <h2 id="who-title" class="section-title" data-rise>這堂課是為你設計的</h2>
+      <div class="who__grid">
+        <div class="who__item fx">
+          <h3>忙碌工作之餘，想靜下心動手做點什麼的你</h3>
+          <p>不想只是滑手機放空，想要一段專注動手、真正帶走成果的時間。</p>
+        </div>
+        <div class="who__item fx" style="--d:80ms">
+          <h3>想學一項展現細節品味的手作技能的你</h3>
+          <p>傘繩編結講究精準與耐心，學會了就是隨身可用的專業配件。</p>
+        </div>
+        <div class="who__item fx">
+          <h3>想帶團隊一起動手、建立默契的你</h3>
+          <p>三人同行只要 NT$3,000（平均每人 NT$1,000），揪同事或夥伴一起來，專業教室裡動手做作品。</p>
+        </div>
+        <div class="who__item fx" style="--d:80ms">
+          <h3>喜歡職人工藝、扎實質感、細節講究的你</h3>
+          <p>精準規格、專業材質、硬派質感——這就是你想要的那種作品美學。</p>
+        </div>
       </div>
     </div>
-    <span class="section-number" aria-hidden="true">05</span>
   </section>
 
-  <section class="section instructor" id="instructor" aria-labelledby="instructor-title">
-    <div class="instructor__media media-frame reveal">
-      <img src="images/instructor-richard-tsai.webp" alt="蔡曜隆老師帶領工作坊實作">
-    </div>
-    <div>
-      <p class="eyebrow reveal">關於老師</p>
-      <h2 id="instructor-title" class="reveal">蔡曜隆</h2>
-      <p class="en reveal">Richard Tsai</p>
-      <ul class="tags reveal">
-        <li>光線尺顧問有限公司 創辦人</li>
-        <li>《結繩領導學》作者</li>
-        <li>50 年結繩鑽研</li>
-      </ul>
-      <p class="reveal">37 年大地與土木工程經驗，外商專業經理人，深耕企業管理與領導力培訓。同時鑽研結繩工藝逾 50 年，2019 年創辦 Paracord Dragon 傘繩龍工作室，把工程的精準與結繩工藝融合，這堂半天教室實作課就是他最想跟你分享的入門課。</p>
-      <blockquote class="reveal">「不趕進度，確保每個人都跟上，<br>在專業教室裡，打出一件真正能用的作品。」</blockquote>
-    </div>
-    <span class="section-number" aria-hidden="true">06</span>
-  </section>
-
-  <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
-    <p class="eyebrow reveal">費用方案</p>
-    <h2 id="pricing-title" class="section-title reveal">選一個最適合你的方案，<br>帶著夥伴一起來</h2>
-    <div class="pricing__grid">
-      <div class="plan reveal">
-        <h3>個人標準方案</h3>
-        <div class="plan__price">NT$1,280</div>
-        <div class="plan__unit">/ 人</div>
-        <ul>
-          <li>半天（約 3～3.5 小時）教室實作教學</li>
-          <li>親手完成並帶回 3 款質感傘繩鑰匙圈吊飾</li>
-          <li>索羅門結、DNA 螺旋結、進階雙面 DNA 結</li>
-          <li>全部傘繩材料提供</li>
+  <section class="section instructor" id="instructor" data-label="關於老師" aria-labelledby="instructor-title">
+    <div class="wrap instructor__grid">
+      <div class="instructor__media fx">
+        <img src="images/instructor-richard-tsai.webp" alt="蔡曜隆老師帶領工作坊實作" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <p class="eyebrow" data-rise>關於老師</p>
+        <h2 id="instructor-title" data-rise>蔡曜隆</h2>
+        <p class="en fx">Richard Tsai</p>
+        <ul class="tags fx">
+          <li>光線尺顧問有限公司 創辦人</li>
+          <li>《結繩領導學》作者</li>
+          <li>50 年結繩鑽研</li>
         </ul>
-      </div>
-      <div class="plan plan--hot reveal">
-        <span class="plan__tag">揪團最超值</span>
-        <h3>三人同行優惠</h3>
-        <div class="plan__price">NT$3,000</div>
-        <div class="plan__unit">/ 3 人（平均每人 NT$1,000）</div>
-        <ul>
-          <li>3 人一起報名，平均每人只需 NT$1,000</li>
-          <li>三人共省 NT$840</li>
-          <li>每人都能帶回 3 款質感傘繩鑰匙圈吊飾</li>
-        </ul>
+        <p class="fx">37 年大地與土木工程經驗，外商專業經理人，深耕企業管理與領導力培訓。同時鑽研結繩工藝逾 50 年，2019 年創辦 Paracord Dragon 傘繩龍工作室，把工程的精準與結繩工藝融合，這堂半天教室實作課就是他最想跟你分享的入門課。</p>
+        <blockquote class="fx">「不趕進度，確保每個人都跟上，<br>在專業教室裡，打出一件真正能用的作品。」</blockquote>
       </div>
     </div>
-    <span class="section-number" aria-hidden="true">07</span>
   </section>
 
-  <section class="section online" id="online-course" aria-labelledby="online-title">
-    <span class="coming reveal">即將上線</span>
-    <p class="eyebrow reveal">線上教學影片課程</p>
-    <h2 id="online-title" class="section-title reveal">快拆求生傘繩手環</h2>
-    <p class="body-copy reveal">全線上觀看的教學影片，教你編出快拆求生傘繩手環。正式開賣前，先給你看價格方案。</p>
-    <div class="online__prices">
-      <div class="tile reveal"><h3>單支教學影片</h3><div class="amt">NT$590</div><p>觀看期限 1 年</p></div>
-      <div class="tile tile--hot reveal"><h3>3 支組合優惠</h3><div class="amt">NT$1,000</div><p>相當於單支約 NT$333</p></div>
-      <div class="tile reveal"><h3>5 支全打包優惠</h3><div class="amt sm">多選打包折扣</div><p>敬請期待</p></div>
-    </div>
-    <div class="online__info">
-      <div class="info-card reveal">
-        <h3>開通與觀看機制</h3>
-        <ul>
-          <li>全線上觀看</li>
-          <li>具備防下載保護</li>
-          <li>365 天（1 年）自動到期機制</li>
-        </ul>
+  <section class="section pricing" id="pricing" data-label="方案" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <p class="eyebrow" data-rise>費用方案</p>
+      <h2 id="pricing-title" class="section-title"><span data-rise style="--d:80ms">選一個最適合你的方案，</span><span data-rise style="--d:200ms">帶著夥伴一起來</span></h2>
+      <div class="pricing__grid">
+        <div class="plan fx">
+          <h3>個人標準方案</h3>
+          <div class="plan__price">NT$1,280</div>
+          <div class="plan__unit">/ 人</div>
+          <ul>
+            <li>半天（約 3～3.5 小時）教室實作教學</li>
+            <li>親手完成並帶回 3 款質感傘繩鑰匙圈吊飾</li>
+            <li>全部傘繩材料提供</li>
+          </ul>
+        </div>
+        <div class="plan plan--hot fx" style="--d:100ms">
+          <span class="plan__tag">揪團最超值</span>
+          <h3>三人同行優惠</h3>
+          <div class="plan__price">NT$3,000</div>
+          <div class="plan__unit">/ 3 人（平均每人 NT$1,000）</div>
+          <ul>
+            <li>3 人一起報名，平均每人只需 NT$1,000</li>
+            <li>三人共省 NT$840</li>
+            <li>每人都能帶回 3 款質感傘繩鑰匙圈吊飾</li>
+          </ul>
+        </div>
       </div>
-      <div class="info-card info-card--gift reveal">
-        <h3>實戰專屬贈禮</h3>
-        <p>現場報名實戰工作坊並簽約「企業內訓」或「一對一顧問諮詢」者，<strong>免費贈送 1 年觀看權限</strong>。</p>
-      </div>
     </div>
-    <span class="section-number" aria-hidden="true">08</span>
   </section>
 
-  <section class="section visit" id="visit" aria-labelledby="visit-title">
-    <p class="eyebrow reveal">報名方式</p>
-    <h2 id="visit-title" class="section-title reveal">報名方式｜匯款資訊</h2>
-    <div class="sessions">
-      <div class="session reveal"><h3>3/17（三）蘭都</h3>
-        <p>地址：<a href="https://www.google.com/maps/search/?api=1&query=734%E8%87%BA%E5%8D%97%E5%B8%82%E5%85%AD%E7%94%B2%E5%8D%80%E4%BA%8C%E7%94%B2%E9%87%8C%E5%92%8C%E5%B9%B3%E8%A1%97185-7%E8%99%9F" target="_blank" rel="noopener noreferrer">734 臺南市六甲區二甲里和平街185-7號</a></p>
-        <p>電話：<a href="tel:0666995208">06-699-5208</a></p>
-        <p><a href="https://fullfenblog.tw/orchid-city/" target="_blank" rel="noopener noreferrer">想了解蘭都？看網紅報導 →</a></p></div>
-      <div class="session reveal"><h3>4/14（三）沐藝家</h3>
-        <p>地址：<a href="https://www.google.com/maps/search/?api=1&query=%E9%9B%B2%E6%9E%97%E7%B8%A3%E5%8F%A3%E6%B9%96%E9%84%89%E6%A2%A7%E5%8D%97%E6%9D%91%E5%85%89%E6%98%8E%E8%B7%AF161-7%E8%99%9F" target="_blank" rel="noopener noreferrer">雲林縣口湖鄉梧南村光明路161-7號</a></p>
-        <p>電話：<a href="tel:0922762363">0922-762363</a>／<a href="tel:057905959">05-790-5959</a></p>
-        <p><a href="https://event.bymyway.com/curated/muyija/" target="_blank" rel="noopener noreferrer">想了解沐藝家？看沐藝家介紹 →</a></p></div>
-    </div>
-    <div class="visit__grid">
-      <ol class="steps reveal">
-        <li><strong>來訊報名</strong><span>請於粉專私訊或來訊留下您的姓名、報名人數與欲參加場次（3/17 蘭都，或 4/14 沐藝家），我們會盡快回覆確認。</span></li>
-        <li><strong>匯款至指定帳號</strong><span>依右側匯款資訊完成匯款，金額依選擇方案（個人標準方案 NT$1,280 / 人，或三人同行 NT$3,000）。</span></li>
-        <li><strong>提供匯款末五碼，完成報名</strong><span>匯款完成後，請提供「匯款末五碼」讓我們對帳，即完成報名。</span></li>
-      </ol>
-      <div class="bank reveal">
-        <h3>匯款資訊</h3>
-        <dl>
-          <div><dt>戶名</dt><dd>光線尺顧問有限公司</dd></div>
-          <div><dt>銀行</dt><dd>永豐銀行 - 鶯歌分行</dd></div>
-          <div><dt>銀行代號</dt><dd>807</dd></div>
-          <div><dt>帳號</dt><dd>140-018-0003132-9</dd></div>
-        </dl>
-        <p class="bank__note">匯款完成請提供「末五碼」以利對帳，即完成報名。</p>
+  <section class="section online" id="online-course" data-label="線上課程" aria-labelledby="online-title">
+    <div class="wrap">
+      <span class="coming fx">即將上線</span>
+      <p class="eyebrow" data-rise>線上教學影片課程</p>
+      <h2 id="online-title" class="section-title" data-rise>快拆求生傘繩手環</h2>
+      <p class="body-copy fx">全線上觀看的教學影片，教你編出快拆求生傘繩手環。正式開賣前，先給你看價格方案。</p>
+      <div class="online__prices">
+        <div class="tile fx"><h3>單支教學影片</h3><div class="amt">NT$590</div><p>觀看期限 1 年</p></div>
+        <div class="tile tile--hot fx" style="--d:80ms"><h3>3 支組合優惠</h3><div class="amt">NT$1,000</div><p>相當於單支約 NT$333</p></div>
+        <div class="tile fx" style="--d:160ms"><h3>5 支全打包優惠</h3><div class="amt sm">多選打包折扣</div><p>敬請期待</p></div>
+      </div>
+      <div class="online__info">
+        <div class="info-card fx">
+          <h3>開通與觀看機制</h3>
+          <ul>
+            <li>全線上觀看</li>
+            <li>具備防下載保護</li>
+            <li>365 天（1 年）自動到期機制</li>
+          </ul>
+        </div>
+        <div class="info-card info-card--gift fx" style="--d:80ms">
+          <h3>實戰專屬贈禮</h3>
+          <p>現場報名實戰工作坊並簽約「企業內訓」或「一對一顧問諮詢」者，<strong>免費贈送 1 年觀看權限</strong>。</p>
+        </div>
       </div>
     </div>
-    <p class="reg-note reveal">名額有限，建議提早確認場次後再匯款；場次如有異動以官方粉專公告為準。</p>
-    <div class="line-box reveal">
-      <p>完成報名後，別忘了點擊加入<strong>「結繩領導學」官方 LINE</strong>，掌握開課提醒、場地資訊與最新消息！</p>
-      <a class="button" href="https://line.me/R/ti/p/@pbz5529q" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
-    </div>
-    <span class="section-number" aria-hidden="true">09</span>
   </section>
 
-  <section class="section faq" id="faq" aria-labelledby="faq-title">
-    <p class="eyebrow reveal">常見問題</p>
-    <h2 id="faq-title" class="section-title reveal">常見問題</h2>
-    <div class="faq__list">
-      <details><summary>完全沒做過可以嗎？</summary><p>完全可以，從零開始教。老師會一步一步帶著你，確保每位學員在課程結束前都能完成自己的傘繩作品，當場帶走。</p></details>
-      <details><summary>材料要自己帶嗎？</summary><p>不需要！全部傘繩材料由我們提供，你只需要帶著自己來。傘繩、工具、材料全程供應，不用擔心。</p></details>
-      <details><summary>做的東西真的可以用嗎？</summary><p>是的，這是耐磨承重的實用傘繩作品，不是裝飾品。日常掛鑰匙圈、掛包包都經得起考驗，材質本身就是高承重的專業繩材。</p></details>
-      <details><summary>三人同行優惠怎麼報名？</summary><p>報名時請於訊息中註明「三人同行」，並提供三位學員的姓名。三人同行共 NT$3,000（平均每人 NT$1,000），比三人各付個人標準方案 NT$1,280 共省 NT$840。</p></details>
+  <section class="section visit on-dark" id="visit" data-label="報名" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="eyebrow" data-rise>報名方式</p>
+      <h2 id="visit-title" class="section-title" data-rise>報名方式｜匯款資訊</h2>
+      <div class="sessions" id="sessions">
+        <div class="session fx" data-date="2027-03-17"><span class="session__badge">已結束</span><h3>3/17（三）蘭都</h3>
+          <p>地址：<a href="https://www.google.com/maps/search/?api=1&query=734%E8%87%BA%E5%8D%97%E5%B8%82%E5%85%AD%E7%94%B2%E5%8D%80%E4%BA%8C%E7%94%B2%E9%87%8C%E5%92%8C%E5%B9%B3%E8%A1%97185-7%E8%99%9F" target="_blank" rel="noopener noreferrer">734 臺南市六甲區二甲里和平街185-7號</a></p>
+          <p>電話：<a href="tel:0666995208">06-699-5208</a></p>
+          <p><a href="https://fullfenblog.tw/orchid-city/" target="_blank" rel="noopener noreferrer">想了解蘭都？看網紅報導 →</a></p></div>
+        <div class="session fx" data-date="2027-04-14" style="--d:100ms"><span class="session__badge">已結束</span><h3>4/14（三）沐藝家</h3>
+          <p>地址：<a href="https://www.google.com/maps/search/?api=1&query=%E9%9B%B2%E6%9E%97%E7%B8%A3%E5%8F%A3%E6%B9%96%E9%84%89%E6%A2%A7%E5%8D%97%E6%9D%91%E5%85%89%E6%98%8E%E8%B7%AF161-7%E8%99%9F" target="_blank" rel="noopener noreferrer">雲林縣口湖鄉梧南村光明路161-7號</a></p>
+          <p>電話：<a href="tel:0922762363">0922-762363</a>／<a href="tel:057905959">05-790-5959</a></p>
+          <p><a href="https://event.bymyway.com/curated/muyija/" target="_blank" rel="noopener noreferrer">想了解沐藝家？看沐藝家介紹 →</a></p></div>
+        <div class="sessions__next">這兩個場次都已結束，新梯次即將公布，歡迎先加官方 LINE 等通知。</div>
+      </div>
+      <div class="visit__grid">
+        <ol class="steps fx">
+          <li><strong>來訊報名</strong><span>請於粉專私訊或來訊留下您的姓名、報名人數與欲參加場次（3/17 蘭都，或 4/14 沐藝家），我們會盡快回覆確認。</span></li>
+          <li><strong>匯款至指定帳號</strong><span>依右側匯款資訊完成匯款，金額依選擇方案（個人標準方案 NT$1,280 / 人，或三人同行 NT$3,000）。</span></li>
+          <li><strong>提供匯款末五碼，完成報名</strong><span>匯款完成後，請提供「匯款末五碼」讓我們對帳，即完成報名。</span></li>
+        </ol>
+        <div class="bank fx" style="--d:100ms">
+          <h3>匯款資訊</h3>
+          <dl>
+            <div><dt>戶名</dt><dd>光線尺顧問有限公司</dd></div>
+            <div><dt>銀行</dt><dd>永豐銀行 - 鶯歌分行</dd></div>
+            <div><dt>銀行代號</dt><dd>807</dd></div>
+            <div><dt>帳號</dt><dd>140-018-0003132-9</dd></div>
+          </dl>
+          <p class="bank__note">匯款完成請提供「末五碼」以利對帳，即完成報名。</p>
+        </div>
+      </div>
+      <p class="reg-note fx">名額有限，建議提早確認場次後再匯款；場次如有異動以官方粉專公告為準。</p>
+      <div class="line-box fx">
+        <p>完成報名後，別忘了點擊加入<strong>「結繩領導學」官方 LINE</strong>，掌握開課提醒、場地資訊與最新消息！</p>
+        <a class="button" href="https://line.me/R/ti/p/@pbz5529q" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq" data-label="常見問題" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eyebrow" data-rise>常見問題</p>
+      <h2 id="faq-title" class="section-title" data-rise>常見問題</h2>
+      <div class="faq__list">
+        <details><summary>完全沒做過可以嗎？</summary><p>完全可以，從零開始教。老師會一步一步帶著你，確保每位學員在課程結束前都能完成自己的傘繩作品，當場帶走。</p></details>
+        <details><summary>材料要自己帶嗎？</summary><p>不需要！全部傘繩材料由我們提供，你只需要帶著自己來。傘繩、工具、材料全程供應，不用擔心。</p></details>
+        <details><summary>做的東西真的可以用嗎？</summary><p>是的，這是耐磨承重的實用傘繩作品，不是裝飾品。日常掛鑰匙圈、掛包包都經得起考驗，材質本身就是高承重的專業繩材。</p></details>
+        <details><summary>三人同行優惠怎麼報名？</summary><p>報名時請於訊息中註明「三人同行」，並提供三位學員的姓名。三人同行共 NT$3,000（平均每人 NT$1,000），比三人各付個人標準方案 NT$1,280 共省 NT$840。</p></details>
+      </div>
     </div>
   </section>
 </main>
@@ -863,25 +1000,136 @@
   <div class="f2">© 2026 光線尺顧問有限公司 All Rights Reserved.</div>
 </footer>
 
+<nav class="dots" id="dots" aria-label="段落導覽"></nav>
+<button class="totop" id="totop" type="button" aria-label="回到頂端">↑</button>
+
 <script>
 (function () {
-  var h = document.querySelector('.site-header');
-  document.documentElement.classList.add('js');
-  function onScroll() { h.classList.toggle('scrolled', window.scrollY > 40); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
-  t.addEventListener('click', function () {
-    var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o ? 'true' : 'false');
-  });
-  n.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { n.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }); });
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* 表頭、導覽鈕 */
+  var header = $('.site-header'), totop = $('#totop');
+  var t = $('#navToggle'), n = $('#siteNav');
+  t.addEventListener('click', function () { var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  $$('a', n).forEach(function (a) { a.addEventListener('click', function () { n.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }); });
+  totop.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  /* 縮框開場（招 A）：捲動進度 → 框從滿版縮成圓角卡片，每幀慢半拍跟上 */
+  var stage = $('#hero'), frame = $('#heroFrame'), cur = 0, target = 0, raf = 0;
+  function measure() {
+    var vw = innerWidth, vh = innerHeight, r = stage.getBoundingClientRect();
+    target = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    raf = 0;
+    cur += (target - cur) * .18;
+    if (Math.abs(target - cur) < .002) cur = target;
+    var vw = innerWidth, vh = innerHeight, tw = Math.min(vw - 40, 1240), th = Math.min(vh - 170, tw * .58);
+    var e = -(Math.cos(Math.PI * cur) - 1) / 2;
+    frame.style.width = (vw - (vw - tw) * e) + 'px';
+    frame.style.height = (vh - (vh - th) * e) + 'px';
+    frame.style.borderRadius = (26 * e) + 'px';
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  function onScroll() {
+    header.classList.toggle('scrolled', scrollY > 40);
+    totop.classList.toggle('on', scrollY > innerHeight * 1.6);
+    measure();
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  /* 文字升起（招 D）＋ 淡入：threshold 必須 0（被 clip-path 裁光的元素 ratio 永遠是 0） */
+  var rise = $$('[data-rise]:not([data-hero])').concat($$('.fx'));
+  if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    rise.forEach(function (el) { io.observe(el); });
+    requestAnimationFrame(function () { $$('[data-hero]').forEach(function (el) { el.classList.add('in'); }); });
+    setTimeout(function () { $$('[data-rise],.fx').forEach(function (el) { el.classList.add('in'); }); }, 4000); // 保險：最多 4 秒一定全顯示
+  } else {
+    $$('[data-rise],.fx').forEach(function (el) { el.classList.add('in'); });
   }
-  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+
+  /* 跑馬燈（招 C）：內容複製一份、進畫面才跑 */
+  var mq = $('#marquee'), track = $('#mqTrack');
+  track.innerHTML += track.innerHTML;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { mq.classList.toggle('is-active', e.isIntersecting); }); }, { threshold: 0 }).observe(mq);
+  } else { mq.classList.add('is-active'); }
+
+  /* 滾輪數字（招 B） */
+  var grid = $('#statsGrid');
+  if (!reduce && 'IntersectionObserver' in window) {
+    $$('.stat__num', grid).forEach(function (el, si) {
+      var v = el.getAttribute('data-val'), pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+      var html = '<span class="sr-only">' + pre + v + suf + '</span><span aria-hidden="true" style="display:flex">';
+      if (pre) html += '<span class="pre">' + pre + '</span>';
+      v.split('').forEach(function (d, pos) {
+        html += '<span class="stat-digit" style="--stat:' + si + ';--pos:' + pos + ';--end:' + (20 + (+d)) + '"><span class="stat-reel">';
+        for (var i = 0; i < 30; i++) html += '<span>' + (i % 10) + '</span>';
+        html += '</span></span>';
+      });
+      if (suf) html += '<span class="suf">' + suf + '</span>';
+      el.innerHTML = html + '</span>';
+    });
+    grid.setAttribute('data-motion', 'ready');
+    new IntersectionObserver(function (es, o) {
+      es.forEach(function (e) { if (e.isIntersecting) { requestAnimationFrame(function () { grid.setAttribute('data-motion', 'running'); }); o.disconnect(); } });
+    }, { threshold: .25 }).observe(grid);
+  }
+
+  /* 作品輪播：左右滑動、按鈕、自動輪播（看到才轉、滑過暫停）、圖片載入後淡入（招 G） */
+  $$('[data-car]').forEach(function (car) {
+    var tr = $('.car__track', car), slides = $$('.car__slide', car), N = slides.length;
+    var cnt = $('.car__count', car), bar = $('.car__bar i', car), idx = 0, hover = false, vis = false, timer = null;
+    $$('img', car).forEach(function (im) {
+      if (im.complete && im.naturalWidth) im.classList.add('ok');
+      else { im.addEventListener('load', function () { im.classList.add('ok'); }); im.addEventListener('error', function () { im.classList.add('ok'); }); }
+    });
+    function sync() {
+      idx = Math.round(tr.scrollLeft / tr.clientWidth); if (idx < 0) idx = 0; if (idx > N - 1) idx = N - 1;
+      cnt.textContent = (idx + 1) + ' / ' + N; bar.style.width = ((idx + 1) / N * 100) + '%';
+    }
+    function go(i) { i = (i + N) % N; tr.scrollTo({ left: i * tr.clientWidth, behavior: reduce || (i === 0 && idx === N - 1) ? 'auto' : 'smooth' }); }
+    tr.addEventListener('scroll', function () { cancelAnimationFrame(tr._r); tr._r = requestAnimationFrame(sync); }, { passive: true });
+    $('.car__prev', car).addEventListener('click', function () { go(idx - 1); });
+    $('.car__next', car).addEventListener('click', function () { go(idx + 1); });
+    function arm() { clearInterval(timer); if (reduce || hover || !vis) return; timer = setInterval(function () { go(idx + 1); }, 4200); }
+    car.addEventListener('mouseenter', function () { hover = true; arm(); });
+    car.addEventListener('mouseleave', function () { hover = false; arm(); });
+    car.addEventListener('pointerdown', function () { hover = true; arm(); });
+    car.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(idx - 1); else if (e.key === 'ArrowRight') go(idx + 1); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { vis = e.isIntersecting; arm(); }); }, { threshold: .3 }).observe(car);
+    addEventListener('resize', function () { tr.scrollLeft = idx * tr.clientWidth; });
+    sync();
+  });
+
+  /* 場次過期自動變「已結束」（㉒）：以台灣時間場次當天 23:59 為界 */
+  var ses = $$('.session[data-date]'), over = 0, now = Date.now();
+  ses.forEach(function (s) {
+    if (now > new Date(s.getAttribute('data-date') + 'T23:59:59+08:00').getTime()) { s.classList.add('done'); over++; }
+  });
+  if (ses.length && over === ses.length) $('#sessions').classList.add('all-done');
+
+  /* 右側段落小點（⑲）：程式讀 data-label 自己長出來，捲到哪亮哪 */
+  var secs = $$('main [data-label]'), dots = $('#dots');
+  secs.forEach(function (s, i) {
+    if (!s.id) s.id = 'sec' + i;
+    var a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.getAttribute('data-label'));
+    a.innerHTML = '<span>' + s.getAttribute('data-label') + '</span>'; dots.appendChild(a); s._dot = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { $$('a', dots).forEach(function (a) { a.classList.remove('on'); }); if (e.target._dot) e.target._dot.classList.add('on'); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { spy.observe(s); });
+  }
 })();
 </script>
 </body>
